@@ -53,6 +53,11 @@
             <span th:text="#{vets}">Veterinarians</span>
           </li>
 
+          <li th:replace="~{::menuItem ('/dashboard','dashboard','clinic dashboard','dashboard',#{dashboard})}">
+            <span class="fa fa-dashboard" aria-hidden="true"></span>
+            <span th:text="#{dashboard}">Dashboard</span>
+          </li>
+
           <li
             th:replace="~{::menuItem ('/oups','error','trigger a RuntimeException to see how it is handled','exclamation-triangle',#{error})}">
             <span class="fa exclamation-triangle" aria-hidden="true"></span>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'dashboard')}">
+
+<body>
+
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2 th:text="#{dashboardTitle}">Clinic Dashboard</h2>
+      <p class="lead mb-0" th:text="#{dashboardSubtitle}">
+        A quick overview of the main PetClinic metrics.
+      </p>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-6 col-xl-3">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h3 class="h6 text-muted text-uppercase" th:text="#{owners}">Owners</h3>
+          <p class="display-6 mb-0" th:text="${ownerCount}">0</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h3 class="h6 text-muted text-uppercase" th:text="#{pets}">Pets</h3>
+          <p class="display-6 mb-0" th:text="${petCount}">0</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h3 class="h6 text-muted text-uppercase" th:text="#{vets}">Veterinarians</h3>
+          <p class="display-6 mb-0" th:text="${vetCount}">0</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h3 class="h6 text-muted text-uppercase" th:text="#{visits}">Visits</h3>
+          <p class="display-6 mb-0" th:text="${visitCount}">0</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

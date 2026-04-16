@@ -38,6 +38,12 @@ import java.util.Collection;
 public interface VetRepository extends Repository<Vet, Integer> {
 
 	/**
+	 * Retrieve the total number of {@link Vet}s from the data store.
+	 * @return the total number of veterinarians
+	 */
+	long count();
+
+	/**
 	 * Retrieve all <code>Vet</code>s from the data store.
 	 * @return a <code>Collection</code> of <code>Vet</code>s
 	 */
