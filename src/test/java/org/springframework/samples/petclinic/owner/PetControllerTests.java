@@ -32,6 +32,8 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.BDDMockito.given;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -99,6 +101,18 @@ class PetControllerTests {
 				.param("birthDate", "2015-02-12"))
 			.andExpect(status().is3xxRedirection())
 			.andExpect(view().name("redirect:/owners/{ownerId}"));
+	}
+
+	@Test
+	void findOwnerWhenOwnerDoesNotExist() {
+		int missingOwnerId = 99;
+		given(this.owners.findById(missingOwnerId)).willReturn(Optional.empty());
+
+		PetController controller = new PetController(this.owners, this.types);
+
+		IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+				() -> controller.findOwner(missingOwnerId));
+		assertEquals("Owner not found with id: 99. Please ensure the ID is correct ", exception.getMessage());
 	}
 
 	@Nested
